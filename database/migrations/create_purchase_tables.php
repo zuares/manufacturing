@@ -15,7 +15,7 @@ return new class extends Migration
             $t->decimal('subtotal', 14, 2)->default(0);
             $t->decimal('tax', 14, 2)->default(0);
             $t->decimal('grand_total', 14, 2)->default(0);
-            $t->enum('status', ['draft', 'posted', 'paid'])->default('draft');
+            $t->enum('status', ['draft', 'received', 'paid', 'posted'])->default('draft');
             $t->text('note')->nullable();
             $t->timestamps();
 

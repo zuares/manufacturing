@@ -40,24 +40,21 @@ return new class extends Migration
             $t->index(['cutting_code', 'lot_code']);
         });
 
+        // 2025_11_07_000001_create_cutting_outputs_table.php
         Schema::create('cutting_outputs', function (Blueprint $t) {
             $t->id();
             $t->string('cutting_code', 64);
-            $t->string('lot_code', 64);
-            $t->string('item_code', 64); // hasil BSJ
-            $t->string('bundle_code', 64)->nullable(); // BSJ-ITEM-###
+            $t->string('lot_code', 64)->nullable();
+            $t->string('item_code', 64); // BSJ source
+            $t->string('bundle_code', 64)->unique(); // WAJIB unique utk FK string
             $t->decimal('qty', 12, 3);
             $t->string('unit', 16)->default('pcs');
             $t->date('date')->nullable();
             $t->string('operator_code', 32)->nullable();
-            $t->enum('status', ['bundling', 'in_transfer', 'done'])->default('bundling');
+            $t->enum('status', ['bundle', 'ready_sewing', 'done'])->default('ready_sewing');
             $t->text('note')->nullable();
             $t->timestamps();
 
-            $t->foreign('cutting_code')->references('code')->on('cuttings')
-                ->cascadeOnUpdate()->cascadeOnDelete();
-            $t->foreign('lot_code')->references('code')->on('lots')
-                ->cascadeOnUpdate()->restrictOnDelete();
             $t->foreign('item_code')->references('code')->on('items')
                 ->cascadeOnUpdate()->restrictOnDelete();
             $t->foreign('operator_code')->references('code')->on('employees')
@@ -65,6 +62,7 @@ return new class extends Migration
 
             $t->index(['item_code', 'bundle_code', 'status']);
         });
+
     }
 
     public function down(): void

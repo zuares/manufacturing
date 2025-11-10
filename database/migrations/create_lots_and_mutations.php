@@ -26,30 +26,10 @@ return new class extends Migration
             $t->index(['item_code', 'date']);
         });
 
-        Schema::create('inventory_mutations', function (Blueprint $t) {
-            $t->id();
-            $t->string('item_code', 64);
-            $t->string('lot_code', 64);
-            $t->decimal('qty', 12, 3); // + masuk, - keluar
-            $t->string('unit', 16);
-            $t->date('date');
-            $t->string('source', 32); // purchasing/cutting/sewing/finishing/adj
-            $t->string('source_code', 64);
-            $t->text('note')->nullable();
-            $t->timestamps();
-
-            $t->foreign('item_code')->references('code')->on('items')
-                ->cascadeOnUpdate()->restrictOnDelete();
-            $t->foreign('lot_code')->references('code')->on('lots')
-                ->cascadeOnUpdate()->restrictOnDelete();
-
-            $t->index(['item_code', 'lot_code', 'date', 'source']);
-        });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('inventory_mutations');
         Schema::dropIfExists('lots');
     }
 };
